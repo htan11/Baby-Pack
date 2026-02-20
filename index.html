@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="dark">
+    <div id="auth-screen" class="auth-screen">
+      <section class="auth-card">
+        <h1>Welcome to Pulse Music</h1>
+        <p class="muted">Sign in with Google verification to enter the app.</p>
+
+        <label for="google-email">Google Email</label>
+        <input id="google-email" type="email" placeholder="you@gmail.com" />
+
+        <div class="auth-actions">
+          <button id="send-code-btn" class="pill-btn">Send verification code</button>
+          <button id="theme-toggle-auth" class="pill-btn ghost">Toggle Theme</button>
+        </div>
+
+        <label for="verification-code">Verification Code</label>
+        <input id="verification-code" type="text" maxlength="6" placeholder="Enter 6-digit code" />
+
+        <button id="verify-btn" class="pill-btn accent auth-submit">Verify with Google</button>
+        <p id="auth-message" class="muted"></p>
+      </section>
+    </div>
+
+    <div id="app" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="logo"> Music</div>
+        <nav>
+          <button class="nav-btn active" data-section="Listen Now">Listen Now</button>
+          <button class="nav-btn" data-section="Browse">Browse</button>
+          <button class="nav-btn" data-section="Radio">Radio</button>
+          <button class="nav-btn" data-section="Library">Library</button>
+          <button class="nav-btn" data-section="Search">Search</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <h2 id="section-title">Listen Now</h2>
+          <div class="top-actions">
+            <button id="theme-toggle-app" class="pill-btn ghost">Theme</button>
+            <button id="logout-btn" class="pill-btn">Logout</button>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <p class="label">FEATURED PLAYLIST</p>
+            <h3>Late Night Drive</h3>
+            <p class="muted">Atmospheric pop and mellow electronic beats.</p>
+            <button id="play-featured" class="pill-btn accent">Play</button>
+          </div>
+          <div class="album-art"></div>
+        </section>
+
+        <section>
+          <h3>Recently Played</h3>
+          <div class="track-list" id="track-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="player" class="player-bar hidden">
+      <div class="now-playing">
+        <div class="thumb"></div>
+        <div>
+          <p id="current-track">Nothing Playing</p>
+          <p class="muted" id="current-artist">Select a track to start</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="prev-btn" aria-label="Previous">⏮</button>
+        <button id="play-btn" class="play" aria-label="Play or pause">▶</button>
+        <button id="next-btn" aria-label="Next">⏭</button>
+      </div>
+
+      <div class="extras">
+        <button id="like-btn" aria-label="Like track">♡</button>
+        <input id="volume" type="range" min="0" max="100" value="70" />
+        <span id="volume-label">70%</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
